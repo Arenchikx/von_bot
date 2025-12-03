@@ -1,0 +1,85 @@
+# server: server_pUHXRECnb3mLKHNN
+
+<cert>
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            09:dd:70:91:24:8d:e6:64:fe:47:ec:0f:71:10:ca:ec
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=cn_4qBXe6FEFrfCeYAa
+        Validity
+            Not Before: Nov 26 07:31:59 2025 GMT
+            Not After : Nov 24 07:31:59 2035 GMT
+        Subject: CN=server_pUHXRECnb3mLKHNN
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:92:fb:9b:aa:58:4a:ee:7d:75:70:06:23:ab:d0:
+                    8e:19:27:e3:21:8e:0b:c7:b9:e2:28:b5:51:7f:db:
+                    46:67:5c:cb:73:48:63:52:b8:5f:0c:d2:41:e7:cd:
+                    80:97:1b:de:ae:fe:14:93:6a:27:ea:db:ec:83:f3:
+                    43:e1:aa:d0:7f
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                A5:0F:6B:0B:3A:97:62:A3:18:71:15:79:28:2A:D2:AD:D3:13:26:9B
+            X509v3 Authority Key Identifier: 
+                keyid:FC:48:A3:C8:27:66:57:7F:7D:B5:5D:ED:58:F0:70:64:B2:0D:EA:A7
+                DirName:/CN=cn_4qBXe6FEFrfCeYAa
+                serial:26:2F:80:68:A0:90:C9:5B:BE:37:53:E7:70:23:5F:3D:15:E6:17:13
+
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Key Usage: 
+                Digital Signature, Key Encipherment
+            X509v3 Subject Alternative Name: 
+                DNS:server_pUHXRECnb3mLKHNN
+    Signature Algorithm: ecdsa-with-SHA256
+         30:45:02:20:72:a0:f6:e2:10:f8:8d:22:63:5a:59:60:1e:49:
+         6f:b0:81:2c:aa:80:b0:1e:70:9b:8a:94:47:fb:26:58:44:63:
+         02:21:00:b8:f5:09:e6:4a:bd:28:da:d5:14:d6:ba:b4:6a:5d:
+         5c:42:d9:44:fc:3f:bf:7b:3f:2a:e1:4f:bd:42:b5:14:d8
+-----BEGIN CERTIFICATE-----
+MIICDTCCAbOgAwIBAgIQCd1wkSSN5mT+R+wPcRDK7DAKBggqhkjOPQQDAjAeMRww
+GgYDVQQDDBNjbl80cUJYZTZGRUZyZkNlWUFhMB4XDTI1MTEyNjA3MzE1OVoXDTM1
+MTEyNDA3MzE1OVowIjEgMB4GA1UEAwwXc2VydmVyX3BVSFhSRUNuYjNtTEtITk4w
+WTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASS+5uqWErufXVwBiOr0I4ZJ+MhjgvH
+ueIotVF/20ZnXMtzSGNSuF8M0kHnzYCXG96u/hSTaifq2+yD80PhqtB/o4HOMIHL
+MAkGA1UdEwQCMAAwHQYDVR0OBBYEFKUPaws6l2KjGHEVeSgq0q3TEyabMFkGA1Ud
+IwRSMFCAFPxIo8gnZld/fbVd7VjwcGSyDeqnoSKkIDAeMRwwGgYDVQQDDBNjbl80
+cUJYZTZGRUZyZkNlWUFhghQmL4BooJDJW743U+dwI189FeYXEzATBgNVHSUEDDAK
+BggrBgEFBQcDATALBgNVHQ8EBAMCBaAwIgYDVR0RBBswGYIXc2VydmVyX3BVSFhS
+RUNuYjNtTEtITk4wCgYIKoZIzj0EAwIDSAAwRQIgcqD24hD4jSJjWllgHklvsIEs
+qoCwHnCbipRH+yZYRGMCIQC49QnmSr0o2tUU1rq0al1cQtlE/D+/ez8q4U+9QrUU
+2A==
+-----END CERTIFICATE-----
+</cert>
+
+<key>
+-----BEGIN PRIVATE KEY-----
+MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgtfmSx8i1NhvTw9Lv
+VpJBbDy9v5aXtgL3NORQmnDLl8GhRANCAASS+5uqWErufXVwBiOr0I4ZJ+MhjgvH
+ueIotVF/20ZnXMtzSGNSuF8M0kHnzYCXG96u/hSTaifq2+yD80PhqtB/
+-----END PRIVATE KEY-----
+</key>
+
+<ca>
+-----BEGIN CERTIFICATE-----
+MIIB1jCCAX2gAwIBAgIUJi+AaKCQyVu+N1PncCNfPRXmFxMwCgYIKoZIzj0EAwIw
+HjEcMBoGA1UEAwwTY25fNHFCWGU2RkVGcmZDZVlBYTAeFw0yNTExMjYwNzMxNTha
+Fw0zNTExMjQwNzMxNThaMB4xHDAaBgNVBAMME2NuXzRxQlhlNkZFRnJmQ2VZQWEw
+WTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASaMAcmp/n5DQvJdeyHPyT2k3B3CmSH
+FsJYPlVypoe3bBbH6a1DRucZevIVhQhf1/mmedgXwo6EEKhyzkVlNTFNo4GYMIGV
+MAwGA1UdEwQFMAMBAf8wHQYDVR0OBBYEFPxIo8gnZld/fbVd7VjwcGSyDeqnMFkG
+A1UdIwRSMFCAFPxIo8gnZld/fbVd7VjwcGSyDeqnoSKkIDAeMRwwGgYDVQQDDBNj
+bl80cUJYZTZGRUZyZkNlWUFhghQmL4BooJDJW743U+dwI189FeYXEzALBgNVHQ8E
+BAMCAQYwCgYIKoZIzj0EAwIDRwAwRAIgcrzVDO5LOaXb/jXEjDo2zptqYm+qFIZ7
+TtL9TLlman8CIA1YkAeRtYgo7jDm+/OJiB20TXbOG+JHh3Ruus5zgZdL
+-----END CERTIFICATE-----
+</ca>
+

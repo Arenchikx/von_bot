@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VPN Подключение</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --tg-theme-bg-color: #ffffff;
+            --tg-theme-text-color: #000000;
+            --tg-theme-hint-color: #999999;
+            --tg-theme-button-color: #50a8eb;
+            --tg-theme-secondary-bg-color: #f0f0f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--tg-theme-bg-color);
+            color: var(--tg-theme-text-color);
+            min-height: 100vh;
+            padding: 16px;
+        }
+        .container { max-width: 400px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 24px; }
+        .header h1 { font-size: 22px; margin-bottom: 6px; }
+        .header p { color: var(--tg-theme-hint-color); font-size: 14px; }
+        .profile-card {
+            background: var(--tg-theme-secondary-bg-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .profile-name {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .profile-name::before { content: '🔐'; }
+        .app-buttons { display: flex; flex-direction: column; gap: 10px; }
+        .app-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            transition: transform 0.1s;
+            text-decoration: none;
+        }
+        .app-btn:active { transform: scale(0.98); }
+        .app-btn.connect {
+            background: linear-gradient(135deg, #00c853 0%, #00e676 100%);
+            color: white;
+            font-size: 17px;
+        }
+        .app-btn.install {
+            background: linear-gradient(135deg, #2196f3 0%, #42a5f5 100%);
+            color: white;
+        }
+        .app-btn.copy {
+            background: transparent;
+            color: var(--tg-theme-text-color);
+            border: 2px solid var(--tg-theme-hint-color);
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4caf50;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        .toast.show { opacity: 1; }
+        .app-info { text-align: center; margin-bottom: 16px; }
+        .app-logo {
+            width: 56px; height: 56px;
+            border-radius: 12px;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        .app-info h2 { font-size: 18px; margin-bottom: 4px; }
+        .app-info p { color: var(--tg-theme-hint-color); font-size: 12px; }
+        .divider {
+            display: flex; align-items: center;
+            margin: 20px 0;
+            color: var(--tg-theme-hint-color);
+            font-size: 12px;
+        }
+        .divider::before, .divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: var(--tg-theme-hint-color); opacity: 0.3;
+        }
+        .divider span { padding: 0 12px; }
+        .instructions {
+            background: var(--tg-theme-secondary-bg-color);
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .instructions h3 { font-size: 15px; margin-bottom: 12px; }
+        .instructions ol {
+            padding-left: 18px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--tg-theme-hint-color);
+        }
+        .debug { 
+            font-size: 10px; 
+            color: #999; 
+            margin-top: 20px; 
+            word-break: break-all;
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 VPN Подключение</h1>
+            <p>V2RayTun для iOS</p>
+        </div>
+        <div id="content"></div>
+        <div class="debug" id="debug"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        
+        const theme = tg.themeParams;
+        if (theme.bg_color) document.documentElement.style.setProperty('--tg-theme-bg-color', theme.bg_color);
+        if (theme.text_color) document.documentElement.style.setProperty('--tg-theme-text-color', theme.text_color);
+        if (theme.hint_color) document.documentElement.style.setProperty('--tg-theme-hint-color', theme.hint_color);
+        if (theme.secondary_bg_color) document.documentElement.style.setProperty('--tg-theme-secondary-bg-color', theme.secondary_bg_color);
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const vlessLink = urlParams.get('vless');
+        const profileName = urlParams.get('name') || 'VPN';
+        
+        let currentVlessLink = '';
+        let deepLinkUrl = '';
+        
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+        
+        function buildDeepLink() {
+            // Кодируем vless ссылку в base64
+            const configBase64 = btoa(currentVlessLink);
+            // URL подписки
+            const subUrl = 'https://asd.your-cloud.msk.ru/sub/?c=' + encodeURIComponent(configBase64);
+            // Deep link для V2RayTun
+            return 'v2raytun://import/' + subUrl;
+        }
+        
+        function connectV2rayTun() {
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+            
+            const deepLink = buildDeepLink();
+            
+            // Используем tg.openLink для внешних ссылок
+            // Но для custom scheme нужен другой подход
+            
+            // Создаём скрытый iframe для открытия deep link
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = deepLink;
+            document.body.appendChild(iframe);
+            
+            // Также пробуем через window.open
+            setTimeout(() => {
+                window.location.href = deepLink;
+            }, 100);
+            
+            // Удаляем iframe
+            setTimeout(() => {
+                document.body.removeChild(iframe);
+            }, 2000);
+        }
+        
+        function copyLink() {
+            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(currentVlessLink).then(() => {
+                    showToast('✅ Ссылка скопирована!');
+                }).catch(() => {
+                    fallbackCopy();
+                });
+            } else {
+                fallbackCopy();
+            }
+        }
+        
+        function fallbackCopy() {
+            const ta = document.createElement('textarea');
+            ta.value = currentVlessLink;
+            ta.style.cssText = 'position:fixed;opacity:0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('✅ Ссылка скопирована!');
+        }
+        
+        function installApp() {
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+            tg.openLink('https://apps.apple.com/us/app/v2raytun/id6476628951');
+        }
+        
+        function render(name, vless) {
+            let decoded = vless;
+            try {
+                if (!vless.startsWith('vless://')) decoded = atob(vless);
+            } catch(e) {}
+            
+            currentVlessLink = decoded;
+            deepLinkUrl = buildDeepLink();
+            
+            // Debug info
+            document.getElementById('debug').innerHTML = 
+                '<b>Deep link:</b><br>' + deepLinkUrl.substring(0, 100) + '...';
+            
+            document.getElementById('content').innerHTML = `
+                <div class="profile-card">
+                    <div class="app-info">
+                        <div class="app-logo">🔒</div>
+                        <h2>V2RayTun</h2>
+                        <p>VPN-клиент для iOS</p>
+                    </div>
+                    
+                    <div class="profile-name">${decodeURIComponent(name)}</div>
+                    
+                    <div class="app-buttons">
+                        <a href="${deepLinkUrl}" class="app-btn connect" id="connectBtn">
+                            🚀 Подключиться
+                        </a>
+                        
+                        <button class="app-btn install" onclick="installApp()">
+                            📲 Установить V2RayTun
+                        </button>
+                        
+                        <button class="app-btn copy" onclick="copyLink()">
+                            📋 Скопировать ссылку
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="divider"><span>Инструкция</span></div>
+                
+                <div class="instructions">
+                    <h3>📖 Первый раз?</h3>
+                    <ol>
+                        <li>Установите V2RayTun из App Store</li>
+                        <li>Нажмите "🚀 Подключиться"</li>
+                        <li>Разрешите добавление VPN</li>
+                        <li>Готово!</li>
+                    </ol>
+                </div>
+            `;
+        }
+        
+        if (vlessLink) {
+            render(profileName, vlessLink);
+        } else {
+            document.getElementById('content').innerHTML = '<p style="text-align:center;color:#e74c3c">❌ Профиль не найден</p>';
+        }
+        
+        tg.MainButton.setText('Закрыть');
+        tg.MainButton.show();
+        tg.MainButton.onClick(() => tg.close());
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"></head>
+<body>
+<script>
+// Получаем конфиг из URL и отдаём как текст
+const params = new URLSearchParams(window.location.search);
+const config = params.get('c');
+if (config) {
+    document.body.innerText = atob(config);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+services:
+  openvpn-bot:
+    container_name: openvpn-bot
+    build: .
+    restart: unless-stopped
+
+    ports:
+      - "443:443/udp"
+
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+
+    volumes:
+      - ./openvpn:/etc/openvpn
+      - ./data:/data
+
+    sysctls:
+      net.ipv4.ip_forward: "1"
